@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拟南芥差异表达稳定性报告</title>
+<style>
+  :root { color: #142b2d; background: #f4f7f6; font: 16px/1.6 system-ui, sans-serif; }
+  body { margin: 0; }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 64px; }
+  header { border-bottom: 1px solid #bacac8; padding: 0 0 22px; }
+  h1 { margin: 0 0 6px; font-size: clamp(1.8rem, 4vw, 2.9rem); line-height: 1.25; }
+  h2 { margin: 0 0 14px; font-size: 1.35rem; }
+  p { margin: 0 0 16px; }
+  section { margin-top: 26px; }
+  .panel, figure { background: #fff; border: 1px solid #d5e0de; border-radius: 10px; }
+  .panel { padding: 20px; }
+  .grid, dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  dl { margin: 16px 0 0; }
+  dl div { padding: 10px 12px; background: #f3f7f6; border-radius: 6px; }
+  dt { font-size: .86rem; color: #405a5a; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .summary { display: flex; gap: 14px 32px; flex-wrap: wrap; }
+  .summary span { display: block; color: #405a5a; font-size: .9rem; }
+  .summary strong { font-size: 1.65rem; font-variant-numeric: tabular-nums; }
+  figure { margin: 0; padding: 12px; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 0 8px 6px; }
+  input { max-width: 100%; box-sizing: border-box; margin: 4px 0 8px; padding: 8px 10px;
+          font: inherit; border: 1px solid #718582; border-radius: 6px; }
+  a { color: #06545b; text-underline-offset: .18em; }
+  :focus-visible { outline: 3px solid #a54c2b; outline-offset: 3px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; white-space: nowrap; }
+  td, th { padding: 7px 12px; text-align: left; border-bottom: 1px solid #d5e0de; }
+  thead { background: #eaf2f0; }
+  tbody th { font-weight: 500; }
+  .links { columns: 2; margin-bottom: 0; }
+  .links li { break-inside: avoid; }
+  @media (max-width: 680px) {
+    main { padding: 26px 14px; }
+    .grid, dl { grid-template-columns: 1fr; }
+    .links { columns: 1; }
+  }
+  @media print {
+    main { padding: 0; }
+    figure { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>拟南芥差异表达稳定性报告</h1><p>GSE107988 · Col-0 根组织 · 1 mmol/L 对 10 mmol/L 硝酸钾</p></header>
+  <section class="panel" aria-labelledby="overview">
+    <h2 id="overview">分析概览</h2>
+    <div class="summary">
+      <div><span>纳入分析基因</span><strong id="n-tested">{{GENE_N}}</strong></div>
+      <div><span>全样本显著基因</span><strong id="n-significant">{{SIG_N}}</strong></div>
+      <div><span>逐一留出始终显著且同向</span><strong id="n-single-stable">{{SINGLE_STABLE}}</strong></div>
+      <div><span>等样本量重采样始终显著且同向</span><strong id="n-balanced-stable">{{BALANCED_STABLE}}</strong></div>
+    </div>
+    <dl>
+      <div><dt>全样本分组（低硝酸盐 / 参照）</dt><dd>{{GROUPS}}</dd></div>
+      <div><dt>比较方向</dt><dd>{{CONTRAST}}</dd></div>
+      <div><dt>低计数过滤</dt><dd>{{FILTER}}</dd></div>
+      <div><dt>显著性阈值</dt><dd>{{DETECTION}}</dd></div>
+      <div><dt>软件版本</dt><dd>{{VERSIONS}}</dd></div>
+    </dl>
+  </section>
+  <section aria-labelledby="stability">
+    <h2 id="stability">显著基因名单的稳定性</h2>
+    <div class="grid">
+      <figure>
+{{BAR}}
+        <figcaption>逐一留出 {{SINGLE_N}} 轮，Jaccard 相似度 {{SINGLE_RANGE}}。</figcaption>
+      </figure>
+      <figure>
+{{HEATMAP}}
+        <figcaption>等样本量重采样 {{BALANCED_N}} 轮，Jaccard 相似度 {{BALANCED_RANGE}}。</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section aria-labelledby="qc">
+    <h2 id="qc">样本质控与效应量</h2>
+    <div class="grid">
+      <figure>
+{{PCA}}
+        <figcaption>各样本在方差稳定化后的主成分空间中的位置。</figcaption>
+      </figure>
+      <figure>
+{{EFFECT}}
+        <figcaption>逐一留出后，全样本显著基因的效应量偏移。</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="genes">
+    <h2 id="genes">基因查询</h2>
+    <p>检出次数指仍显著且表达方向与全样本一致的轮数。查询范围为全样本显著基因。</p>
+    <label for="query">基因编号</label><br>
+    <input id="query" type="search" placeholder="例如 AT1G01060" autocomplete="off">
+    <p id="status" role="status">显示前 25 个基因。输入基因编号以缩小范围。</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">基因编号</th><th scope="col">全样本 log₂FC</th>
+          <th scope="col">全样本校正 p 值</th><th scope="col">逐一留出</th><th scope="col">等样本量重采样</th></tr></thead>
+        <tbody id="gene-rows">
+{{ROWS}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="downloads">
+    <h2 id="downloads">完整结果表</h2>
+    <p>将报告与分析结果目录一起保存，即可使用相对链接打开原始表格。</p>
+    <ul class="links">
+{{LINKS}}
+    </ul>
+  </section>
+</main>
+<script>
+  const query = document.getElementById("query");
+  const status = document.getElementById("status");
+  const rows = Array.from(document.querySelectorAll("#gene-rows tr"));
+  const displayLimit = 25;
+  function filterGenes() {
+    const term = query.value.trim().toUpperCase();
+    let matched = 0;
+    for (const row of rows) {
+      const hit = row.dataset.gene.includes(term);
+      if (hit) matched += 1;
+      row.hidden = !hit || matched > displayLimit;
+    }
+    status.textContent = matched === 0 ? "没有匹配的基因编号。"
+      : `匹配 ${matched.toLocaleString("zh-CN")} 个基因，显示 ${Math.min(matched, displayLimit)} 个。`;
+  }
+  query.addEventListener("input", filterGenes);
+  filterGenes();
+</script>
+</body>
+</html>
