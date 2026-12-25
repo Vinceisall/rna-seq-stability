@@ -10,7 +10,7 @@
 |---|---|---|
 | 检查安装 | 按下方命令运行模拟示例 | 61 项任务，244 条阈值记录 |
 | 分析自己的两组计数 | [输入格式与 R 接口](ANALYSIS.md) | 任务指标、基因频率、样本影响 TSV |
-| 查看拟南芥案例 | 用浏览器打开随附的 RNA-Seq-Stability-Explorer.html，或按[案例说明](study/README.md)构建 | 双语离线图表和基因查询 |
+| 查看拟南芥案例 | [下载离线 HTML 报告](https://github.com/Vinceisall/rna-seq-stability/releases/download/v2.0.0/RNA-Seq-Stability-Explorer.html) 后用浏览器打开，或按[案例说明](study/README.md)构建 | 双语离线图表和基因查询 |
 
 源码包与 HTML 分开提供。浏览报告无需安装 R。报告显示构建时的案例数据，更换输入后请查看新生成的 TSV。
 

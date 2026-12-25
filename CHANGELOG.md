@@ -1,6 +1,6 @@
 # 更新日志 · Changelog
 
-## 2.0.0 · 待发布 / Unreleased
+## 2.0.0
 
 - 自动测试在批处理前安装并加载 DESeq2，增加 61 项模拟任务的端到端验证。CI installs and loads DESeq2 before batch tests and checks all 61 synthetic fits.
 - 增加缺包及加载失败提示与回归测试。Added diagnostics and regression tests for missing packages and namespace errors.

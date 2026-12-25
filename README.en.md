@@ -10,7 +10,7 @@ Across 11 Arabidopsis lines in GSE107988, the median same-direction rediscovery 
 |---|---|---|
 | Verify installation | Run the synthetic example below | 61 tasks and 244 threshold records |
 | Analyze two groups | [Input format and R API](ANALYSIS.md) | Task, gene and sample TSV files |
-| Explore GSE107988 | Open RNA-Seq-Stability-Explorer.html or [build the case study](study/README.md) | Offline plots and gene lookup |
+| Explore GSE107988 | [Download the offline HTML report](https://github.com/Vinceisall/rna-seq-stability/releases/download/v2.0.0/RNA-Seq-Stability-Explorer.html) and open it locally or [build the case study](study/README.md) | Offline plots and gene lookup |
 
 The HTML file is a separate artifact. It displays precomputed case results without R. For custom inputs, open the new TSV files.
 
