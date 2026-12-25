@@ -1,0 +1,10 @@
+# Simulated counts for software tests only.
+set.seed(107988)
+mu <- 2^runif(500,4,11)
+fold <- rep(c(6,1/6,1),c(50,50,400))
+x <- replicate(8,rnbinom(500,mu=mu,size=12))
+x[,5:8] <- replicate(4,rnbinom(500,mu=mu*fold,size=12))
+colnames(x) <- paste0("S",1:8)
+s <- data.frame(sample_id=colnames(x),condition=rep(c("reference","low_nitrate"),each=4))
+write.table(data.frame(gene_id=sprintf("sim%04d",1:500),x),"examples/counts.tsv",sep="\t",row.names=FALSE,quote=FALSE)
+write.table(s[8:1,],"examples/samples.tsv",sep="\t",row.names=FALSE,quote=FALSE)

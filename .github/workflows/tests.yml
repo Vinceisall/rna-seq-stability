@@ -1,0 +1,40 @@
+name: Core tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.6.2'
+          use-public-rspm: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check inputs and missing dependency diagnostics
+        run: |
+          Rscript --vanilla tests/stability.R
+          Rscript --vanilla tests/dependencies.R
+      - name: Install and load DESeq2
+        shell: Rscript {0}
+        run: |
+          options(timeout = 600)
+          if (!requireNamespace("BiocManager", quietly = TRUE))
+            install.packages("BiocManager", repos = "https://cloud.r-project.org")
+          BiocManager::install("DESeq2", version = "3.24", ask = FALSE, update = FALSE)
+          stopifnot(as.character(BiocManager::version()) == "3.24")
+          loadNamespace("DESeq2")
+          print(packageVersion("DESeq2"))
+      - run: Rscript tests/batch.R
+      - run: Rscript tests/analysis.R
+      - name: Fit and verify the synthetic example
+        run: |
+          Rscript scripts/plan.R examples/counts.tsv examples/samples.tsv results/plan
+          Rscript scripts/batch.R examples/counts.tsv examples/samples.tsv results/cache 2 ALL
+          Rscript scripts/summarize.R examples/counts.tsv examples/samples.tsv results/cache results/summary
+          Rscript tests/example.R results/summary
+      - run: for f in study/*/*.cjs study/*/*.js; do node --check "$f" || exit 1; done
